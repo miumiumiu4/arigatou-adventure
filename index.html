@@ -44,9 +44,6 @@
   .ordered{counter-reset:o;margin:8px 0;padding:0;list-style:none}
   .ordered li{counter-increment:o;background:#e8f8ee;border-radius:10px;padding:8px 12px;margin:5px 0;font-size:15px}
   .ordered li::before{content:counter(o) '． ';font-weight:bold;color:#2e9e6b}
-  #pass{background:#1b2a3a}
-  #pass .card{max-width:420px;text-align:center}
-  #pass input{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border:3px solid #9ab;border-radius:12px;margin:10px 0;text-align:center;font-family:inherit}
   #rot{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:rgba(255,255,255,.9);border-radius:16px;padding:8px 14px;font-size:13px;font-weight:bold;z-index:6;display:none;pointer-events:none}
 </style>
 </head>
@@ -56,12 +53,8 @@
 <button id="bm" style="position:fixed;top:10px;right:10px;z-index:6;border:none;border-radius:18px;padding:8px 14px;background:rgba(255,255,255,.85);font-weight:bold;font-size:14px;font-family:inherit;display:none">☰ メニュー</button>
 <button class="k" id="bl">◀</button><button class="k" id="br">▶</button><button class="k" id="bw">🚿<br>あらう</button><button class="k" id="bj">ジャンプ</button>
 <div class="ov" id="ovCard"><div class="card" id="card"></div></div>
-<div class="ov on" id="pass"><div class="card"><h2>ありがとうアドベンチャー</h2><p>ありがとうグループ メンバーむけの まなびゲームです。<br>あいことばを いれてね。</p><input id="pw" type="password" autocomplete="off" placeholder="あいことば"><div id="pwmsg" style="color:#c0392b;min-height:20px;font-size:14px"></div><button class="btn" id="pwgo">はいる</button></div></div>
 <script>
 (()=>{
-// ================= 設定 =================
-// 合言葉：下の ひみつ文字（SHA-256）が ''（から）の あいだは、合言葉なしで あそべます。
-const PASS_HASH='';
 // ================= 内容（ステージ） =================
 // map: 12行。 # じめん  = ブロック  ? まなびブロック(上から ぶつかる)  o ハート  e ぷんぷんくん  N はなしかけ(ひと)  F ゴール  P スタート  . くうき
 // cards: ? ブロックを 左から じゅんに つかう。npcs: N を 左から じゅんに つかう。
@@ -464,12 +457,8 @@ function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;ctx.setTrans
   requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 
-// ================= 合言葉 =================
-async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
-function enter(){$('pass').classList.remove('on');menu();}
-if(!PASS_HASH)enter();
-$('pwgo').onclick=async()=>{const h=await sha($('pw').value.trim());if(h===PASS_HASH){enter();}else{$('pwmsg').textContent='あいことばが ちがうみたい';}};
-$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('pwgo').click();});
+// ================= はじめる =================
+menu();
 $('bm').onclick=()=>{if(mode==='play'&&!paused){mode='menu';menu();}};
 window.__m={get S(){return S},get mode(){return mode},startStage,menu,keys,STAGES,save,get paused(){return paused},openCard,tryTalk};
 })();
